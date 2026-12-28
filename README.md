@@ -1,7 +1,5 @@
 # RepairDesk
 
-**[Nikhil Vasoya](https://github.com/nikhilvasoya007-creator)** · AI/ML internship project for Shramii
-
 RepairDesk helps a repair team decide which visits are ready for dispatch tomorrow. It checks customer replies in English and Hindi, assigns available technicians and sends uncertain or urgent cases to a human. This text simulation uses synthetic customers and makes no phone calls.
 
 [Successful booking](https://smith.langchain.com/public/fd8b1b18-97ee-4901-8849-5cdf96e773d6/r) · [Injected timeout](https://smith.langchain.com/public/bf0895aa-d497-4ba6-925a-3b45f3174963/r) · [Agent flow](Flow.pdf) · [Integration design](Integration.pdf) · [32 passing tests](evidence/tests.txt)
