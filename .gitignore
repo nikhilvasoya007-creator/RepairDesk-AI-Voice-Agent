@@ -5,3 +5,8 @@ node_modules/
 
 .ruff_cache/
 *.bundle
+
+
+.demo-tools/
+*.zip
+*.mp4

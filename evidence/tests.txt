@@ -10,8 +10,28 @@ test_backfill (test_agent.Cases.test_backfill) ... ok
 test_hindi (test_agent.Cases.test_hindi) ... ok
 test_prices (test_agent.Cases.test_prices) ... ok
 test_safe (test_agent.Cases.test_safe) ... ok
+test_cancel_backfill (test_workflow.Workflow.test_cancel_backfill) ... ok
+test_combined_hazard_stop (test_workflow.Workflow.test_combined_hazard_stop) ... ok
+test_double_booking (test_workflow.Workflow.test_double_booking) ... ok
+test_exact_vacancy (test_workflow.Workflow.test_exact_vacancy) ... ok
+test_examples (test_workflow.Workflow.test_examples) ... ok
+test_free_text (test_workflow.Workflow.test_free_text) ... ok
+test_hazard_priority (test_workflow.Workflow.test_hazard_priority) ... ok
+test_hindi_digits (test_workflow.Workflow.test_hindi_digits) ... ok
+test_hindi_fee (test_workflow.Workflow.test_hindi_fee) ... ok
+test_known_question (test_workflow.Workflow.test_known_question) ... ok
+test_missing (test_workflow.Workflow.test_missing) ... ok
+test_mixed_question (test_workflow.Workflow.test_mixed_question) ... ok
+test_model_error (test_workflow.Workflow.test_model_error) ... ok
+test_multiple_times (test_workflow.Workflow.test_multiple_times) ... ok
+test_no_release (test_workflow.Workflow.test_no_release) ... ok
+test_no_rounding (test_workflow.Workflow.test_no_rounding) ... ok
+test_no_vacancy_batch (test_workflow.Workflow.test_no_vacancy_batch) ... ok
+test_originals (test_workflow.Workflow.test_originals) ... ok
+test_payment (test_workflow.Workflow.test_payment) ... ok
+test_prior_opt_out (test_workflow.Workflow.test_prior_opt_out) ... ok
 
 ----------------------------------------------------------------------
-Ran 12 tests in 0.206s
+Ran 32 tests in 0.158s
 
 OK

@@ -1,0 +1,61 @@
+[
+  [
+    "visit",
+    [
+      "visit fee",
+      "inspection charge",
+      "जांच शुल्क",
+      "विजिट का चार्ज",
+      "inspection fee",
+      "visit charge",
+      "inspection cost",
+      "विजिट फीस"
+    ],
+    "Inspection costs INR 299. Parts and repairs are extra."
+  ],
+  [
+    "hours",
+    ["working hours", "opening hours", "काम का समय"],
+    "Service hours are 9 am to 6 pm Monday to Saturday."
+  ],
+  [
+    "cancel",
+    ["cancellation fee", "cancel charge", "रद्द शुल्क"],
+    "Cancellation before dispatch is free."
+  ],
+  [
+    "payment",
+    ["payment methods", "pay by", "upi", "भुगतान"],
+    "Pay by UPI or cash after service."
+  ],
+  [
+    "warranty",
+    ["service warranty", "repair warranty", "वारंटी"],
+    "Labour includes a 30-day service warranty."
+  ],
+  [
+    "receipt",
+    ["invoice", "receipt", "रसीद"],
+    "A digital invoice is issued after payment."
+  ],
+  [
+    "change",
+    ["reschedule fee", "rescheduling charge", "समय बदलने का शुल्क"],
+    "Rescheduling before dispatch is free."
+  ],
+  [
+    "weekend",
+    ["sunday", "रविवार"],
+    "Sunday appointments are available from 9 am to 1 pm."
+  ],
+  [
+    "coverage",
+    ["service area", "service locations", "सेवा क्षेत्र"],
+    "We cover Lake Park, City Mall and Hill Gate."
+  ],
+  [
+    "estimate",
+    ["approval", "approve repairs", "मंजूरी"],
+    "We request approval before starting a paid repair."
+  ]
+]

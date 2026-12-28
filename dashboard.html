@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+    RepairDesk · Dispatch
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6fa;
+      color: #172844;
+      font:
+        16px/1.5 "Segoe UI",
+        sans-serif;
+    }
+    header {
+      background: #112943;
+      color: white;
+    }
+    main,
+    .bar {
+      width: min(1140px, 94%);
+      margin: auto;
+    }
+    .bar,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .bar {
+      padding: 18px 0;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -1px;
+    }
+    .brand span {
+      color: #64dfc0;
+    }
+    small,
+    .tag {
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .tag {
+      background: #ddf5ef;
+      color: #116a5c;
+      border-radius: 6px;
+      padding: 4px 10px;
+      display: inline-block;
+    }
+    .review,
+    .invalid,
+    .retry {
+      color: #9a4817;
+      background: #fff0dc;
+    }
+    h1 {
+      font-size: 32px;
+      letter-spacing: -1px;
+      margin: 22px 0 14px;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0 0 12px;
+    }
+    p {
+      color: #526379;
+      margin: 9px 0 16px;
+    }
+    nav {
+      border-bottom: 1px solid #ccd6e3;
+      gap: 5px;
+      margin-bottom: 18px;
+    }
+    button,
+    input,
+    select,
+    a {
+      font: inherit;
+      border-radius: 8px;
+      padding: 10px 15px;
+    }
+    button,
+    a {
+      border: none;
+      cursor: pointer;
+      background: #087664;
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    nav button,
+    .alt {
+      background: transparent;
+      color: #435570;
+    }
+    nav button {
+      border-radius: 0;
+      border-bottom: 3px solid transparent;
+    }
+    nav button.active:hover {
+      color: white;
+    }
+    nav button.active {
+      color: #086957;
+      border-color: #0b967d;
+    }
+    button:hover,
+    a:hover {
+      filter: brightness(0.88);
+      background: #126655;
+      color: white;
+    }
+    article {
+      background: white;
+      border: 1px solid #dbe3ed;
+      padding: 20px;
+      border-radius: 15px;
+      min-width: 0;
+      overflow: auto;
+      margin-bottom: 14px;
+    }
+    .grid,
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stats b {
+      display: block;
+      font-size: 30px;
+    }
+    .stats article {
+      color: #54647c;
+      padding: 13px 20px;
+    }
+    .stats b {
+      color: #102c46;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    td,
+    th {
+      padding: 9px;
+      border-bottom: 1px solid #e8eef4;
+    }
+    th {
+      color: #596b82;
+      font-size: 13px;
+    }
+    tr:last-child td {
+      border: 0;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #102944;
+      color: #c0f5e4;
+      border-radius: 10px;
+      padding: 16px;
+      font:
+        15px/1.45 Consolas,
+        monospace;
+    }
+    input,
+    select {
+      display: block;
+      width: 100%;
+      margin: 6px 0 14px;
+      border: 1px solid #bdcbda;
+      color: inherit;
+      background: white;
+    }
+    label {
+      font-weight: 600;
+    }
+    .note {
+      background: #e7f4f1;
+      padding: 14px;
+      color: #145c51;
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    .alt {
+      background: #edf2f7;
+      font-size: 14px;
+      padding: 7px 12px;
+    }
+    @media (max-width: 760px) {
+      .grid {
+        display: block;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      nav {
+        gap: 0;
+      }
+      nav button {
+        padding: 9px;
+      }
+      article {
+        padding: 12px;
+      }
+    }
+  </style>
+  <header>
+    <div class="bar">
+      <div class="brand">Repair<span>Desk</span></div>
+      <small
+        >● &nbsp; Offline simulation &nbsp; / &nbsp; Synthetic customers</small
+      >
+    </div>
+  </header>
+  <main>
+    <h1>Tomorrow’s repair visits</h1>
+    <nav></nav>
+    <div id="view">Loading call outcomes…</div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      view = $("view"),
+      pages = [
+        "Overview",
+        "Call simulator",
+        "Schedule",
+        "Test cases",
+        "Human review",
+        "Evidence",
+      ];
+    let batch,
+      db,
+      board = {},
+      last = null;
+    const esc = (x) =>
+      String(x ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    const pre = (x) =>
+      "<pre>" +
+      esc(typeof x === "string" ? x : JSON.stringify(x, null, 2)) +
+      "</pre>";
+    const tag = (x) => '<span class="tag ' + x + '">' + esc(x) + "</span>";
+    const card = (title, body) =>
+      "<article><h2>" + title + "</h2>" + body + "</article>";
+    const grid = (...items) => '<div class="grid">' + items.join("") + "</div>";
+    const table = (cols, rows) =>
+      "<table><thead><tr>" +
+      cols.map((x) => "<th>" + x + "</th>").join("") +
+      "</tr></thead><tbody>" +
+      rows
+        .map(
+          (r) => "<tr>" + r.map((x) => "<td>" + x + "</td>").join("") + "</tr>",
+        )
+        .join("") +
+      "</tbody></table>";
+    const schedule = (b) =>
+      table(
+        ["Time", "Asha", "Dev", "Ira"],
+        ["09:00", "11:00", "14:00", "16:00"].map((t) => [
+          t,
+          ...["Asha", "Dev", "Ira"].map((n) =>
+            b[n + " " + t] ? tag("#" + b[n + " " + t]) : "—",
+          ),
+        ]),
+      );
+    const calls = (rows) =>
+      table(
+        ["ID", "Customer reply", "Decision", "Reason"],
+        rows.map((r) => [
+          r.id,
+          esc(r.text || (r.key ? "Key " + r.key : "Silence")),
+          tag(r.action),
+          esc(r.reason),
+        ]),
+      );
+    const samples = [
+      "My fridge is leaking by City Mall. Please come at 2 pm.",
+      "फ्रिज खराब है, मंदिर के पास, दोपहर २ बजे",
+      "What is the visit fee?",
+      "How much will the repair cost?",
+      "Burning smell from the appliance",
+      "Do not call me again",
+    ];
+    function simulator() {
+      view.innerHTML =
+        grid(
+          card(
+            "Simulate a new customer",
+            "<p>" +
+              batch.menu +
+              '</p><label>Call response<select id="key" onchange="toggle()"><option value="1">1 · Confirm</option><option value="2">2 · Cancel</option><option value="3">3 · Reschedule</option><option value="7">7 · Invalid key</option><option value="">No answer</option></select></label><div id="detail"><p>' +
+              batch.ask +
+              '</p><input aria-label="Customer reply" id="reply" maxlength="400"><div class="row">' +
+              [
+                "English",
+                "हिन्दी",
+                "Visit fee",
+                "Unknown price",
+                "Urgent",
+                "Opt out",
+              ]
+                .map(
+                  (t, i) =>
+                    '<button class="alt" onclick="sample(' +
+                    i +
+                    ')">' +
+                    t +
+                    "</button>",
+                )
+                .join("") +
+              '</div></div><br><button id="submit" onclick="simulate()">Run call →</button> <button class="alt" onclick="resetCalls()">Reset</button><p>Each call is independent. Bookings share this tab’s practice schedule until reset or refresh.</p>',
+          ),
+          card(
+            "Agent decision",
+            '<div id="result">Run a call to inspect its route and extracted details.</div>',
+          ),
+        ) + card("Practice schedule", schedule(board));
+      sample(0);
+      if (last) render(last);
+    }
+    function sample(i) {
+      $("reply").value = samples[i];
+    }
+    function toggle() {
+      $("detail").hidden = !["1", "3"].includes($("key").value);
+    }
+    function resetCalls() {
+      board = {};
+      last = null;
+      simulator();
+    }
+    function render(r) {
+      let path = ["Call"];
+      if (r.log.length > 3) path.push("Details");
+      if (r.source) path.push("FAQ");
+      path.push("Decision");
+      if (r.human) path.push("Handoff");
+      $("result").innerHTML =
+        tag(r.action) +
+        " <strong>" +
+        esc(r.reason) +
+        "</strong><p>" +
+        path.join(" → ") +
+        "</p>" +
+        (r.source
+          ? '<div class="note">' +
+            esc(r.log[5]) +
+            " · Source: " +
+            esc(r.source) +
+            "</div>"
+          : "") +
+        (r.details ? pre(r.details) : "") +
+        "<details><summary>Call log</summary>" +
+        pre(r.log) +
+        "</details>";
+    }
+    async function simulate() {
+      const key = $("key").value,
+        text = $("reply").value;
+      $("submit").disabled = true;
+      try {
+        let response = await fetch("/call", {
+          method: "POST",
+          body: JSON.stringify({ key, text, board }),
+        });
+        if (!response.ok) throw Error();
+        last = await response.json();
+        board = last.board;
+        simulator();
+        $("key").value = key;
+        $("reply").value = text;
+        toggle();
+      } catch {
+        $("result").textContent = "Call failed. Check the local server.";
+      } finally {
+        $("submit").disabled = false;
+      }
+    }
+    function show(i) {
+      document.querySelector("nav").innerHTML = pages
+        .map(
+          (p, j) =>
+            '<button class="' +
+            (j === i ? "active" : "") +
+            '" onclick="show(' +
+            j +
+            ')">' +
+            p +
+            "</button>",
+        )
+        .join("");
+      const { rows, board: b, initial } = batch,
+        queue = rows.filter((r) => r.human);
+      if (i === 0)
+        view.innerHTML =
+          '<div class="stats">' +
+          [
+            ["Original visits", Object.keys(initial).length],
+            ["Waitlist offers", rows.filter((r) => !initial[r.id]).length],
+            ["Scheduled", Object.keys(b).length],
+            ["Human reviews", queue.length],
+          ]
+            .map(([k, v]) => "<article>" + k + "<b>" + v + "</b></article>")
+            .join("") +
+          "</div>" +
+          grid(
+            card("Dispatch board", schedule(b)),
+            card(
+              "How a call becomes a visit",
+              '<div class="note">Call → Details → Decision → Optional handoff</div><p>Only confirmations and reschedules enter detail extraction. A slot must be available before dispatch.</p><button onclick="show(1)">Try a call →</button>',
+            ),
+          ) +
+          card(
+            "Waiting list · in priority order",
+            calls(rows.filter((r) => !initial[r.id])),
+          );
+      if (i === 1) simulator();
+      if (i === 2)
+        view.innerHTML =
+          grid(
+            card(
+              "Original reservations",
+              schedule(
+                Object.fromEntries(
+                  Object.entries(initial).map(([a, b]) => [b, a]),
+                ),
+              ),
+            ),
+            card("Ready for dispatch", schedule(b)),
+          ) +
+          card(
+            "How the 11:00 slot was filled",
+            '<div class="note">#11 cancelled → Asha at 11:00 released → #14 accepted</div><p>Only released slots are offered to the waiting list. Cases awaiting human review are excluded from dispatch.</p>' +
+              calls(rows.filter((r) => [10, 11, 14].includes(r.id))),
+          );
+      if (i === 3)
+        view.innerHTML = card(
+          "Eight assignment scenarios",
+          calls(rows.slice(0, 8)),
+        );
+      if (i === 4)
+        view.innerHTML =
+          card(
+            "Review queue · urgent first",
+            calls(
+              [...queue].sort(
+                (a, b) =>
+                  Number(b.details?.flag === "urgent") -
+                  Number(a.details?.flag === "urgent"),
+              ),
+            ),
+          ) + card("Urgent case · #6", pre(rows[5].log));
+      if (i === 5)
+        view.innerHTML =
+          card(
+            "Project evidence",
+            '<div class="row"><a href="/Flow.pdf">Agent flow</a><a href="/Integration.pdf">Integration design</a><a href="https://smith.langchain.com/public/fd8b1b18-97ee-4901-8849-5cdf96e773d6/r">Successful trace ↗</a><a href="https://smith.langchain.com/public/bf0895aa-d497-4ba6-925a-3b45f3174963/r">Timeout trace ↗</a></div><p>Saved runs with synthetic data. The timeout is injected after booking.</p>',
+          ) +
+          grid(
+            card(
+              "PostgreSQL · saved check",
+              pre(db.sql || "Run demo.py --db --export to capture results."),
+            ),
+            card(
+              "MongoDB · saved check",
+              pre(db.mongo || "No saved server check."),
+            ),
+          );
+    }
+    Promise.all(
+      ["/batch", "/evidence"].map((p) => fetch(p).then((r) => r.json())),
+    )
+      .then((data) => {
+        [batch, db] = data;
+        show(0);
+      })
+      .catch(
+        () =>
+          (view.textContent = "Could not load the batch. Restart web_demo.py."),
+      );
+  </script>
+</html>

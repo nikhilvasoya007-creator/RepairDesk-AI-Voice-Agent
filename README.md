@@ -1,49 +1,76 @@
-# RepairDesk | Shramii AI/ML internship
-Nikhil Vasoya • Text simulation • Python 3.12 • Synthetic calls only
+# RepairDesk
 
-## Run in Windows PowerShell
-Extract the ZIP and open a terminal inside RepairDesk, beside agent.py.
+A text simulation for tomorrow’s appliance repair dispatch. Ten existing appointments, three technicians, four waiting customers. All data is synthetic. No phone calls are placed.
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-.\.venv\Scripts\python demo.py
-.\.venv\Scripts\python -m unittest -v
-.\.venv\Scripts\python play.py
-```
+[Successful booking](https://smith.langchain.com/public/fd8b1b18-97ee-4901-8849-5cdf96e773d6/r) · [Injected timeout](https://smith.langchain.com/public/bf0895aa-d497-4ba6-925a-3b45f3174963/r) · [Flow](Flow.pdf) · [One-page integration design](Integration.pdf) · [Database verification](evidence/database.json) · [Test report](evidence/tests.txt)
 
-Copy the environment template only once. On macOS/Linux use python3.12 and .venv/bin/python. The interactive session is ephemeral. Try key 1 then "AC noisy near Lake Park at 09:00" or "फ्रिज ठंडा नहीं करता, पास मंदिर, समय 09:00". Use q to quit. Run demo.py --export to regenerate the evidence dataset.
+The separate **RepairDesk-Demo.mp4** is a three-minute walkthrough of the dashboard and saved results with synthetic narration.
 
-## Two required LangSmith links
-1. Create an account at https://smith.langchain.com/ and a personal API key in settings. Use the default US endpoint or set LANGSMITH_ENDPOINT for your region. Add the key after LANGSMITH_API_KEY= in the local .env file. Never commit or send this file.
-2. For private runs execute .\.venv\Scripts\python traces.py. The wrapper traces a successful booking and a deliberately injected dispatch timeout after a successful graph run. The latter is a genuine raised error in the simulator. A human referral alone would be a successful graph execution.
-3. To generate a new pair and publish the mock runs, execute .\.venv\Scripts\python traces.py --share. This shares only those two synthetic run trees via public links. Copy the two printed URLs and check them in a private browser window. If sharing is restricted, arrange viewer access through your workspace. No hosted links are bundled.
-4. The trace script needs no OpenAI key. For real model extraction and FAQ generation set LIVE_MODEL=1 and OPENAI_API_KEY locally. This sends mock text to OpenAI and can incur charges. Keep LIVE_MODEL=0 for fixture tests.
+## Run locally
 
-## How the graph works
-- See Flow.pdf and agent.py. State carries the call, log, validated fields, action, reason and a copy of the occupied slots. The call node routes only confirmation and rescheduling through extraction. The decision node can terminate or send a reason to the human queue. The demo records handoffs without a live operator.
-- Offline LangChain uses FakeListChatModel, a constrained bilingual parser and Pydantic validation. It supports the sample syntax above, not unrestricted language. Live mode uses ChatOpenAI.with_structured_output. Hazard and opt-out rules override ordinary model decisions. Missing fields go to review.
-- The FAQ list in agent.py doubles as the price sheet. Phrase retrieval selects a single fact to ground a LangChain answer. Only exact supported output is accepted. Unknown repairs have no quote. In this single-turn simulation an answered question with missing details also needs follow-up.
-- ORDER lists ten booked callers first, then FIFO waitlist IDs 1, 2, 4 and 14. IDs 1 through 8 match the PDF test numbers. Initial bookings occupy three seats per time in order. The final board is rebuilt from affirmative complete replies. Unconfirmed customers remain outside dispatch. Waitlisted customer 14 takes a free 11:00 slot. Invalid/no-answer attempts are logged without making another call. Suppression is stored for future contact checks. This is a single batch, not a recurring dialer.
+Use Python 3.12. In Windows PowerShell, open the folder containing agent.py.
+
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+if (!(Test-Path .env)) { Copy-Item .env.example .env }
+.\.venv\Scripts\python.exe -X utf8 -m unittest -v
+.\.venv\Scripts\python.exe -X utf8 demo.py
+.\.venv\Scripts\python.exe web_demo.py
+~~~
+
+Open [the dashboard](http://localhost:8501). Stop with Ctrl+C. On macOS or Linux, use python3.12 to create the environment and .venv/bin/python for the remaining commands. The standard demo needs no credentials. For a terminal conversation, run play.py. For reproducible tests use LIVE_MODEL=0.
+
+The overview reruns the fixed batch in memory. The simulator has a separate practice schedule per browser tab. Refresh resets it. Each simulated call represents a different customer. The Evidence tab displays saved checks. It never connects the browser to your databases.
+
+Try “My fridge is leaking by City Mall. Please come at 2 pm.” or “फ्रिज खराब है, मंदिर के पास, दोपहर २ बजे”. Ask “What is the visit fee?” and then “How much will the repair cost?” to compare a grounded response with a handoff.
+
+## Decisions and evidence
+
+| Case | Input | Outcome |
+|---|---|---|
+| 1 | Key 7 | Log invalid key and explain options |
+| 2 | Silence | Record a retry decision |
+| 3 | Confirmation withdrawn | Ask a person to verify a new date |
+| 4 | Sometime after lunch | Review without guessing a time |
+| 5 | 09:00 full | Refer for alternatives |
+| 6 | Burning smell | Urgent handoff |
+| 7 | Repair cost | No supported quote, refer to a person |
+| 8 | Do not call again | Suppress further calls |
+
+[Batch output](evidence/results.txt) · [Transcripts](evidence/calls.json) · [Ten JSONL examples](training.jsonl)
+
+* **Graph.** In agent.py, the call node records the key or silence. Only keys 1 and 3 reach the detail node. LangChain builds the prompt and validates structured output through Pydantic. The decision node routes unresolved cases to the human node. The board is copied before allocating a slot.
+* **Extraction.** Offline mode uses a deterministic bilingual parser and FakeListChatModel. It recognizes selected phrases, landmarks, numeric times and Hindi digits. It can miss paraphrases. Missing fields, ambiguous times and extraction errors go to review. The ten JSONL pairs are examples, with no training step.
+* **Retrieval.** The detail node matches English and Hindi phrases against ten local facts in faq.json. Exactly one supported fact can be returned. A response must match it verbatim. Ambiguous hits and unsupported questions fall back to review. A known answer returns the collect action. Collecting another turn, scheduling retries and delivering alerts are outside this single-turn simulation.
+* **Scheduling.** The batch starts with ten distinct reservations. Each original reservation is reconsidered when its customer responds. Confirmed visits form the dispatch board. Only explicit cancellations and successful moves make old slots eligible for FIFO waitlist offers. Unresolved visits are excluded from dispatch. Customer 11 releases Asha at 11:00. After three unsuccessful offers, customer 14 takes that seat. Customer 10 moves to 14:00.
+* **Opt-outs.** The batch writes the suppression flag to PostgreSQL. A graph invocation with suppressed=True skips the call. A production caller must read that flag before initiating contact. Combined hazard and stop requests also alert the human queue.
 
 ## Database demo
-With Docker Desktop running and .env configured as above, use a fresh isolated demo database.
-```powershell
+
+Use a fresh, isolated database for each batch. The schema models one visit per customer in this batch. Repeated imports into the same tables reject duplicate keys. The compose credentials are for local mock data only. With Docker running, copy .env.example to .env once and start both services.
+
+~~~powershell
 docker compose up -d
 docker compose exec postgres pg_isready -U postgres
-.\.venv\Scripts\python demo.py --db
+docker compose exec mongo mongosh --quiet --eval 'db.runCommand({ping:1})'
+.\.venv\Scripts\python.exe -X utf8 demo.py --db --export
 Get-Content tomorrow.sql | docker compose exec -T postgres psql -U postgres -d repair
 docker compose exec mongo mongosh repairdesk --eval 'db.calls.findOne({_id:6})'
 docker compose exec mongo mongosh repairdesk --eval 'db.calls.find({human:true},{id:1,reason:1})'
-```
-Wait for both services before the database run. Run the insert batch once per fresh database. Repeating it will encounter duplicate keys. Stop with docker compose stop. The mock schema assumes one visit per customer in the batch. PostgreSQL handles relational identities, date queries and atomic unique constraints. The schedule primary key blocks competing inserts and UNIQUE(day,id) prevents a second slot for a customer. MongoDB keeps variable-length transcripts, extracted JSON and decision reasons together. The demo writes SQL before documents, so a Mongo outage can leave partial results. Integration.pdf describes the proposed recovery design.
+docker compose stop
+~~~
 
-## Evidence and limits
-- evidence/results.txt lists all eight outcomes plus other calls. calls.json includes full logs. document.json is the mock Mongo example. tests.txt shows 12 passing tests in offline mode.
-- schema.sql and tomorrow.sql were exercised with PGlite, an embedded PostgreSQL build. evidence/sql.txt shows the actual query and rejected collision. To repeat on the current date run demo.py --export then npm install --no-save @electric-sql/pglite and node verify.mjs. The original exported SQL inputs target the day after the original run.
-- MongoDB was tested through mongomock. Docker services, live OpenAI and hosted LangSmith were not exercised here. The separate three-minute MP4 walks through saved output without narration. training.jsonl contains ten input/output pairs for illustration, no training.
-- For review, explain why a wrong key never reaches extraction, why an inspection fee cannot answer the repair quote, and why the SQL constraint still matters when two workers read the same free seat.
+Wait for both readiness checks to succeed before importing. The standard demo uses mongomock and a memory schedule. The server check in [database.json](evidence/database.json) was run against temporary local PostgreSQL 19 and MongoDB 7.0.14 instances. The supplied Compose configuration targets PostgreSQL 16 and MongoDB 7. That specific Compose setup was not run.
 
-## Repository
-The ZIP contains source plus a portable Git history in RepairDesk.bundle. To recover it from the extracted directory run git clone RepairDesk.bundle ../RepairDeskRepo. Alternatively upload the source to a new GitHub repository. Include .env.example and exclude .env, .venv, generated caches and the bundle. Submit repository and video links along with both trace links.
+* [PostgreSQL schema](schema.sql) preserves relational identities and enforces one technician per time slot through PRIMARY KEY (tech, day, slot). UNIQUE (day, id) blocks a second booking for a customer. The server test tries to insert a different customer into an occupied slot inside a savepoint and records the rejected constraint. [Tomorrow’s query](tomorrow.sql) uses India time and orders by technician. Rerun the export to refresh dated fixtures.
+* MongoDB stores variable-length conversations, extracted fields and decision logs together. [Example document](evidence/document.json) includes the urgent transcript. The human query returns IDs 3, 4, 5, 6 and 7. SQL commits before the MongoDB writes. The one-page design describes outbox recovery for partial failures.
+* Optional PGlite replay uses npm install --no-save @electric-sql/pglite and node verify.mjs after demo.py --export.
+
+## Models and tracing
+
+The two public links above are earlier offline fixture runs. Both graphs completed the same booking. The second dispatch wrapper deliberately raised TimeoutError to demonstrate a failed execution. A human referral is a valid graph result.
+
+Set LANGSMITH_API_KEY privately in .env and run traces.py using the virtual environment to create private runs. Passing --share creates and publishes a new synthetic pair. Keep .env out of source control.
+
+Optional live mode for demo.py, play.py and traces.py uses LIVE_MODEL=1, OPENAI_API_KEY and an optional MODEL name. This sends mock replies to OpenAI and may incur charges. Live inference was not verified. The browser always forces offline mode. The handoff is a recorded decision and the integration APIs in the design are proposals.

@@ -1,12 +1,16 @@
-import os, json, re
-from typing import TypedDict, Literal
+import json
+import os
+import re
+from pathlib import Path
+from typing import Literal, TypedDict
+
 from dotenv import load_dotenv
-from langgraph.graph import StateGraph, START, END
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.output_parsers import PydanticOutputParser
 from langchain_core.language_models.fake_chat_models import FakeListChatModel
-from pydantic import BaseModel
+from langchain_core.output_parsers import PydanticOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+from langgraph.graph import END, START, StateGraph
 from langsmith import traceable
+from pydantic import BaseModel
 
 load_dotenv()
 SLOTS = ["09:00", "11:00", "14:00", "16:00"]
@@ -29,7 +33,18 @@ CASES = [
     ("1", "Fan noisy near North Gate at 09:00"),
     ("1", "AC noisy near East Gate at 11:00"),
 ]
-# Three firm morning bookings are processed before the contested request.
+INITIAL = {
+    9: "Asha 09:00",
+    12: "Dev 09:00",
+    13: "Ira 09:00",
+    11: "Asha 11:00",
+    5: "Dev 11:00",
+    10: "Ira 11:00",
+    6: "Dev 14:00",
+    7: "Ira 14:00",
+    8: "Asha 16:00",
+    3: "Dev 16:00",
+}
 ORDER = [9, 12, 13, 5, 10, 11, 6, 7, 8, 3, 1, 2, 4, 14]
 WAIT = [1, 2, 4, 14]
 
@@ -52,29 +67,114 @@ class State(TypedDict, total=False):
     board: dict
     human: bool
     source: str
+    released: list
+    suppressed: bool
 
 
 def classify(t):
     for flag, words in [
-        ("stop", ["do not call", "don't call", "फोन मत", "कॉल मत"]),
-        ("urgent", ["burning", "smoke", "spark", "जलने", "धुआ"]),
-        ("away", ["not be home", "घर पर नहीं"]),
-        ("question", ["?", "cost", "fee", "कितना"]),
-        ("unclear", ["maybe", "sometime", "शायद"]),
+        (
+            "stop",
+            [
+                "do not call",
+                "don't call",
+                "फोन मत",
+                "कॉल मत",
+                "stop calling",
+                "unsubscribe",
+                "do not contact",
+                "मत कॉल",
+                "फोन न करें",
+            ],
+        ),
+        ("urgent", ["burning", "smoke", "spark", "जलने", "धुआ", "चिंगारी", "धुँआ"]),
+        (
+            "away",
+            [
+                "not be home",
+                "घर पर नहीं",
+                "won't be home",
+                "won’t be home",
+                "not at home",
+            ],
+        ),
+        (
+            "question",
+            [
+                "?",
+                "cost",
+                "fee",
+                "कितना",
+                "कितनी",
+                "शुल्क",
+                "price",
+                "how much",
+                "charges",
+            ],
+        ),
+        (
+            "unclear",
+            ["maybe", "around", "whenever", "sometime", "बाद में", "शायद"],
+        ),
     ]:
         if any(w in t.lower() for w in words):
             return flag
-    return "normal"
+    return (
+        "question"
+        if any(term in t.lower() for _, terms, _ in FAQ for term in terms)
+        else "normal"
+    )
 
 
 def parse(t):
-    match = re.fullmatch(
-        r"(.+?)(?: near |, पास )(.+?)(?: at |, समय )(09:00|11:00|14:00|16:00)",
-        t.strip(),
-        re.I,
+    t = t.strip().translate(str.maketrans("०१२३४५६७८९", "0123456789"))
+    flag = classify(t)
+    if flag != "normal":
+        return Details(problem=None, landmark=None, slot=None, flag=flag)
+    times = list(
+        re.finditer(
+            r"(?<![\d:])([01]?\d|2[0-3])(?::(\d\d))?\s*(am|pm|बजे)?(?!\d)",
+            t,
+            re.IGNORECASE,
+        )
     )
-    p, l, s = match.groups() if match else (None, None, None)
-    return Details(problem=p, landmark=l, slot=s, flag=classify(t))
+    times = [m for m in times if m[2] or m[3]]
+    slot = None
+    if len(times) == 1:
+        m = times[0]
+        hour = int(m[1])
+        suffix = (m[3] or "").lower()
+        if suffix in ("am", "pm"):
+            hour = hour % 12 + 12 * (suffix == "pm") if 1 <= hour <= 12 else -1
+        elif suffix == "बजे" and hour in (2, 4) and ("दोपहर" in t or "शाम" in t):
+            hour += 12
+        value = f"{hour:02}:{m[2] or '00'}"
+        if value in SLOTS:
+            slot = value
+        t = t[: m.start()]
+    elif times:
+        flag = "unclear"
+    t = re.sub(
+        r"(?:[\s,.।]+(?:please\s+)?(?:come|visit|arrive))?(?:[\s,.।]+(?:at|समय|दोपहर|शाम|सुबह))?[\s,.।]*$",
+        "",
+        t,
+        flags=re.IGNORECASE,
+    )
+    parts = re.split(
+        r"(?:,\s*|\s+)(?:near(?: the)?|by|beside|opposite|next to|पास|नजदीक)\s+",
+        t,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )
+    if len(parts) == 1 and "के पास" in t:
+        parts = re.split(r"[,।]\s*", t.split("के पास")[0], maxsplit=1)
+    problem = landmark = None
+    if len(parts) == 2:
+        problem = (
+            re.sub(r"^my\s+", "", parts[0].strip(" ,."), flags=re.IGNORECASE) or None
+        )
+        landmark = parts[1].strip(" ,.।") or None
+    return Details(problem=problem, landmark=landmark, slot=slot, flag=flag)
 
 
 def extract(t):
@@ -104,28 +204,16 @@ def extract(t):
     return d.model_dump()
 
 
-FAQ = [
-    (
-        "visit",
-        ["visit fee", "inspection charge", "जांच शुल्क"],
-        "Inspection costs INR 299. Parts and repairs are extra.",
-    ),
-    (
-        "hours",
-        ["working hours", "opening hours", "काम का समय"],
-        "Service hours are 9 am to 6 pm.",
-    ),
-    (
-        "cancel",
-        ["cancellation fee", "cancel charge", "रद्द शुल्क"],
-        "Cancellation before dispatch is free.",
-    ),
-]
+FAQ = json.loads(Path(__file__).with_name("faq.json").read_text(encoding="utf8"))
 
 
 def retrieve(q):
     hits = [(k, a) for k, terms, a in FAQ if any(w in q.lower() for w in terms)]
-    if len(hits) != 1 or re.search("repair cost|total|parts| and | or |और", q, re.I):
+    if len(hits) != 1 or re.search(
+        "repair cost|repair price|repair charge|total|parts| and | or |और",
+        q,
+        re.IGNORECASE,
+    ):
         return "missing", "I don’t have that answer. A human will follow up."
     source, fact = hits[0]
     prompt = ChatPromptTemplate.from_messages(
@@ -153,6 +241,13 @@ def retrieve(q):
 
 
 def calling(s):
+    if s.get("suppressed"):
+        return dict(
+            log=[],
+            action="suppress",
+            reason="Prior opt-out. No call placed.",
+            human=False,
+        )
     k = s["key"]
     message = {
         "1": "Confirmation noted.",
@@ -180,12 +275,22 @@ def followup(s):
             log=log, action="review", reason="Extraction failed. Verify manually."
         )
     out = dict(details=d, log=log)
+    if d["flag"] == "stop" and re.search(
+        "burning|smoke|spark|जलने|धुआ|चिंगारी", t, re.IGNORECASE
+    ):
+        return dict(
+            details=d,
+            log=log,
+            action="review",
+            suppressed=True,
+            reason="Urgent hazard. Block further calls and alert supervisor.",
+        )
     if d["flag"] == "question":
         source, answer = retrieve(t)
         log.append(answer)
         out.update(
             source=source,
-            action="review",
+            action="review" if source == "missing" else "collect",
             reason="Unknown FAQ. Human quote required."
             if source == "missing"
             else "FAQ answered. Collect remaining details.",
@@ -205,12 +310,21 @@ def decide(s):
     }
     if d["flag"] in rules:
         a, r = rules[d["flag"]]
-        return dict(action=a, reason=r)
-    if not all(d.values()):
+        return dict(action=a, reason=r, suppressed=a == "suppress")
+    if not all(v and v.strip() for v in d.values()):
         return dict(action="review", reason="Missing visit details.")
     board = s["board"].copy()
+    if s["id"] in board.values():
+        return dict(
+            action="review", reason="Existing reservation. Verify before rebooking."
+        )
+    available = s.get("released", [])
+    if s["id"] in WAIT and not available:
+        return dict(action="wait", reason="No released slot. Keep waiting.")
     for tech in TECH:
         seat = tech + " " + d["slot"]
+        if s["id"] in WAIT and seat not in available:
+            continue
         if seat not in board:
             board[seat] = s["id"]
             kind = (
@@ -253,16 +367,42 @@ graph = g.compile()
 
 
 @traceable(name="RepairDesk visit")
-def visit(i, board):
+def visit(i, board, released=()):
     key, t = CASES[i - 1]
-    return graph.invoke(dict(id=i, key=key, text=t, board=board))
+    return graph.invoke(
+        dict(id=i, key=key, text=t, board=board, released=list(released))
+    )
 
 
 def run():
-    board = {}
+    board = {seat: i for i, seat in INITIAL.items()}
+    released = []
     rows = []
-    for i in ORDER:
-        result = visit(i, board)
+    for i in [n for n in ORDER if n in INITIAL] + WAIT:
+        original = INITIAL.get(i)
+        if original:
+            del board[original]
+        elif not released:
+            rows.append(
+                dict(
+                    id=i,
+                    key=None,
+                    text="",
+                    action="wait",
+                    log=[],
+                    human=False,
+                    reason="No released slot. No call placed.",
+                )
+            )
+            continue
+        result = visit(i, board, released)
         board = result.pop("board")
+        # Offer only explicit cancellations and completed moves to the waiting list.
+        if original and (
+            result["action"] == "cancel"
+            or (result["action"] == "book" and board.get(original) != i)
+        ):
+            released.append(original)
+        released = [seat for seat in released if seat not in board]
         rows.append(result)
     return sorted(rows, key=lambda r: r["id"]), board

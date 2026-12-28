@@ -10,7 +10,11 @@
     ],
     "action": "invalid",
     "reason": "Invalid key. Please choose 1, 2 or 3.",
-    "human": false
+    "human": false,
+    "released": [
+      "Ira 11:00",
+      "Asha 11:00"
+    ]
   },
   {
     "id": 2,
@@ -23,7 +27,11 @@
     ],
     "action": "retry",
     "reason": "No answer.",
-    "human": false
+    "human": false,
+    "released": [
+      "Ira 11:00",
+      "Asha 11:00"
+    ]
   },
   {
     "id": 3,
@@ -45,7 +53,12 @@
     },
     "action": "review",
     "reason": "Confirmation withdrawn. Verify new date.",
-    "human": true
+    "human": true,
+    "released": [
+      "Ira 11:00",
+      "Asha 11:00"
+    ],
+    "suppressed": false
   },
   {
     "id": 4,
@@ -67,7 +80,12 @@
     },
     "action": "review",
     "reason": "Clarify preferred time before booking.",
-    "human": true
+    "human": true,
+    "released": [
+      "Ira 11:00",
+      "Asha 11:00"
+    ],
+    "suppressed": false
   },
   {
     "id": 5,
@@ -89,7 +107,8 @@
     },
     "action": "review",
     "reason": "Slot full. Offer alternatives through a human.",
-    "human": true
+    "human": true,
+    "released": []
   },
   {
     "id": 6,
@@ -111,7 +130,12 @@
     },
     "action": "review",
     "reason": "Urgent hazard. Escalate immediately.",
-    "human": true
+    "human": true,
+    "released": [
+      "Ira 11:00",
+      "Asha 11:00"
+    ],
+    "suppressed": false
   },
   {
     "id": 7,
@@ -135,7 +159,11 @@
     "action": "review",
     "reason": "Unknown FAQ. Human quote required.",
     "human": true,
-    "source": "missing"
+    "source": "missing",
+    "released": [
+      "Ira 11:00",
+      "Asha 11:00"
+    ]
   },
   {
     "id": 8,
@@ -156,7 +184,12 @@
     },
     "action": "suppress",
     "reason": "Opt-out recorded. Block further calls.",
-    "human": false
+    "human": false,
+    "released": [
+      "Ira 11:00",
+      "Asha 11:00"
+    ],
+    "suppressed": true
   },
   {
     "id": 9,
@@ -177,7 +210,8 @@
     },
     "action": "book",
     "reason": "Confirmed. Asha 09:00 available.",
-    "human": false
+    "human": false,
+    "released": []
   },
   {
     "id": 10,
@@ -198,7 +232,8 @@
     },
     "action": "book",
     "reason": "Rescheduled. Asha 14:00 available.",
-    "human": false
+    "human": false,
+    "released": []
   },
   {
     "id": 11,
@@ -211,7 +246,10 @@
     ],
     "action": "cancel",
     "reason": "Visit cancelled.",
-    "human": false
+    "human": false,
+    "released": [
+      "Ira 11:00"
+    ]
   },
   {
     "id": 12,
@@ -232,7 +270,8 @@
     },
     "action": "book",
     "reason": "Confirmed. Dev 09:00 available.",
-    "human": false
+    "human": false,
+    "released": []
   },
   {
     "id": 13,
@@ -253,7 +292,8 @@
     },
     "action": "book",
     "reason": "Confirmed. Ira 09:00 available.",
-    "human": false
+    "human": false,
+    "released": []
   },
   {
     "id": 14,
@@ -274,6 +314,10 @@
     },
     "action": "book",
     "reason": "Waitlist accepted. Asha 11:00 available.",
-    "human": false
+    "human": false,
+    "released": [
+      "Ira 11:00",
+      "Asha 11:00"
+    ]
   }
 ]

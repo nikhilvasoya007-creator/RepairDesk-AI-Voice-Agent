@@ -1,0 +1,35 @@
+{
+  "sql": {
+    "version": "19.0",
+    "tomorrow": [
+      "Asha 09:00:00 · Customer 09",
+      "Asha 11:00:00 · Customer 14",
+      "Asha 14:00:00 · Customer 10",
+      "Dev 09:00:00 · Customer 12",
+      "Ira 09:00:00 · Customer 13"
+    ],
+    "duplicate rejected": "schedule_pkey"
+  },
+  "mongo": {
+    "version": "7.0.14",
+    "query": "db.calls.find({human:true})",
+    "ids": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "example": {
+      "_id": 6,
+      "text": "Burning smell from the appliance",
+      "details": {
+        "problem": null,
+        "landmark": null,
+        "slot": null,
+        "flag": "urgent"
+      },
+      "reason": "Urgent hazard. Escalate immediately."
+    }
+  }
+}

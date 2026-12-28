@@ -19,5 +19,10 @@
   },
   "action": "review",
   "reason": "Urgent hazard. Escalate immediately.",
-  "human": true
+  "human": true,
+  "released": [
+    "Ira 11:00",
+    "Asha 11:00"
+  ],
+  "suppressed": false
 }
