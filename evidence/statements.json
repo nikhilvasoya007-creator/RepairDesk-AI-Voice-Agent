@@ -1,0 +1,434 @@
+[
+  [
+    "INSERT INTO technicians VALUES (%s)",
+    [
+      "Asha"
+    ]
+  ],
+  [
+    "INSERT INTO technicians VALUES (%s)",
+    [
+      "Dev"
+    ]
+  ],
+  [
+    "INSERT INTO technicians VALUES (%s)",
+    [
+      "Ira"
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      1,
+      "Customer 01",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO waiting_list VALUES (%s,%s,%s)",
+    [
+      1,
+      1,
+      false
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      1,
+      1,
+      "7",
+      "Invalid key. Please choose 1, 2 or 3."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      2,
+      "Customer 02",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO waiting_list VALUES (%s,%s,%s)",
+    [
+      2,
+      2,
+      false
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      2,
+      1,
+      null,
+      "No answer."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      3,
+      "Customer 03",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO visits VALUES (%s,%s,%s,%s)",
+    [
+      3,
+      "2026-12-29",
+      "16:00",
+      "review"
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      3,
+      1,
+      "1",
+      "Confirmation withdrawn. Verify new date."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      4,
+      "Customer 04",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO waiting_list VALUES (%s,%s,%s)",
+    [
+      4,
+      3,
+      false
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      4,
+      1,
+      "1",
+      "Clarify preferred time before booking."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      5,
+      "Customer 05",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO visits VALUES (%s,%s,%s,%s)",
+    [
+      5,
+      "2026-12-29",
+      "11:00",
+      "review"
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      5,
+      1,
+      "3",
+      "Slot full. Offer alternatives through a human."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      6,
+      "Customer 06",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO visits VALUES (%s,%s,%s,%s)",
+    [
+      6,
+      "2026-12-29",
+      "14:00",
+      "review"
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      6,
+      1,
+      "1",
+      "Urgent hazard. Escalate immediately."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      7,
+      "Customer 07",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO visits VALUES (%s,%s,%s,%s)",
+    [
+      7,
+      "2026-12-29",
+      "14:00",
+      "review"
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      7,
+      1,
+      "1",
+      "Unknown FAQ. Human quote required."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      8,
+      "Customer 08",
+      true
+    ]
+  ],
+  [
+    "INSERT INTO visits VALUES (%s,%s,%s,%s)",
+    [
+      8,
+      "2026-12-29",
+      "14:00",
+      "suppress"
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      8,
+      1,
+      "1",
+      "Opt-out recorded. Block further calls."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      9,
+      "Customer 09",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO visits VALUES (%s,%s,%s,%s)",
+    [
+      9,
+      "2026-12-29",
+      "09:00",
+      "book"
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      9,
+      1,
+      "1",
+      "Confirmed. Asha 09:00 available."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      10,
+      "Customer 10",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO visits VALUES (%s,%s,%s,%s)",
+    [
+      10,
+      "2026-12-29",
+      "11:00",
+      "book"
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      10,
+      1,
+      "3",
+      "Rescheduled. Asha 14:00 available."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      11,
+      "Customer 11",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO visits VALUES (%s,%s,%s,%s)",
+    [
+      11,
+      "2026-12-29",
+      "11:00",
+      "cancel"
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      11,
+      1,
+      "2",
+      "Visit cancelled."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      12,
+      "Customer 12",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO visits VALUES (%s,%s,%s,%s)",
+    [
+      12,
+      "2026-12-29",
+      "09:00",
+      "book"
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      12,
+      1,
+      "1",
+      "Confirmed. Dev 09:00 available."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      13,
+      "Customer 13",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO visits VALUES (%s,%s,%s,%s)",
+    [
+      13,
+      "2026-12-29",
+      "09:00",
+      "book"
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      13,
+      1,
+      "1",
+      "Confirmed. Ira 09:00 available."
+    ]
+  ],
+  [
+    "INSERT INTO customers VALUES (%s,%s,%s)",
+    [
+      14,
+      "Customer 14",
+      false
+    ]
+  ],
+  [
+    "INSERT INTO waiting_list VALUES (%s,%s,%s)",
+    [
+      14,
+      4,
+      true
+    ]
+  ],
+  [
+    "INSERT INTO visits VALUES (%s,%s,%s,%s)",
+    [
+      14,
+      "2026-12-29",
+      null,
+      "book"
+    ]
+  ],
+  [
+    "INSERT INTO responses VALUES (%s,%s,%s,%s)",
+    [
+      14,
+      1,
+      "1",
+      "Waitlist accepted. Asha 11:00 available."
+    ]
+  ],
+  [
+    "INSERT INTO schedule VALUES (%s,%s,%s,%s)",
+    [
+      "Asha",
+      "2026-12-29",
+      "09:00",
+      9
+    ]
+  ],
+  [
+    "INSERT INTO schedule VALUES (%s,%s,%s,%s)",
+    [
+      "Dev",
+      "2026-12-29",
+      "09:00",
+      12
+    ]
+  ],
+  [
+    "INSERT INTO schedule VALUES (%s,%s,%s,%s)",
+    [
+      "Ira",
+      "2026-12-29",
+      "09:00",
+      13
+    ]
+  ],
+  [
+    "INSERT INTO schedule VALUES (%s,%s,%s,%s)",
+    [
+      "Asha",
+      "2026-12-29",
+      "14:00",
+      10
+    ]
+  ],
+  [
+    "INSERT INTO schedule VALUES (%s,%s,%s,%s)",
+    [
+      "Asha",
+      "2026-12-29",
+      "11:00",
+      14
+    ]
+  ]
+]

@@ -1,0 +1,23 @@
+{
+  "_id": 6,
+  "id": 6,
+  "key": "1",
+  "text": "Burning smell from the appliance",
+  "log": [
+    "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+    "1",
+    "Confirmation noted.",
+    "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+    "Burning smell from the appliance",
+    "Human queue • Urgent hazard. Escalate immediately."
+  ],
+  "details": {
+    "problem": null,
+    "landmark": null,
+    "slot": null,
+    "flag": "urgent"
+  },
+  "action": "review",
+  "reason": "Urgent hazard. Escalate immediately.",
+  "human": true
+}

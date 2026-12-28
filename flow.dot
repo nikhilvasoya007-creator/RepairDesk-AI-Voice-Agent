@@ -1,0 +1,15 @@
+digraph desk {
+graph [bgcolor="#F2F7FA",pad=0.35,ranksep=.45]
+node [fontname="Helvetica",shape=box,style="rounded,filled",fillcolor="white",color="#16796D",margin=".2,.12"]
+edge [fontname="Helvetica",fontsize=10,color="#476271"]
+"10 visits then 4 waitlist offers" -> "Call • log key or silence"
+"Call • log key or silence" -> "Details • Hindi or English\nLangChain → validated JSON" [label=" 1 or 3"]
+"Call • log key or silence" -> "Decision • evaluate risk and capacity" [label=" 2 / invalid / no answer"]
+"Details • Hindi or English\nLangChain → validated JSON" -> "FAQ retrieval + grounded reply" [label=" question"]
+"FAQ retrieval + grounded reply" -> "Decision • evaluate risk and capacity"
+"Details • Hindi or English\nLangChain → validated JSON" -> "Decision • evaluate risk and capacity"
+"Decision • evaluate risk and capacity" -> "Human queue" [label=" risk or ambiguity"]
+"Decision • evaluate risk and capacity" -> "Book / cancel / suppress / retry" [label=" resolved"]
+"Human queue" -> "Batch storage • PostgreSQL + MongoDB"
+"Book / cancel / suppress / retry" -> "Batch storage • PostgreSQL + MongoDB"
+}

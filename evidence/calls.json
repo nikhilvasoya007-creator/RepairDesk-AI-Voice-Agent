@@ -1,0 +1,279 @@
+[
+  {
+    "id": 1,
+    "key": "7",
+    "text": "",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "7",
+      "Invalid key. Please choose 1, 2 or 3."
+    ],
+    "action": "invalid",
+    "reason": "Invalid key. Please choose 1, 2 or 3.",
+    "human": false
+  },
+  {
+    "id": 2,
+    "key": null,
+    "text": "",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      null,
+      "No answer."
+    ],
+    "action": "retry",
+    "reason": "No answer.",
+    "human": false
+  },
+  {
+    "id": 3,
+    "key": "1",
+    "text": "Actually, I will not be home",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Confirmation noted.",
+      "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+      "Actually, I will not be home",
+      "Human queue • Confirmation withdrawn. Verify new date."
+    ],
+    "details": {
+      "problem": null,
+      "landmark": null,
+      "slot": null,
+      "flag": "away"
+    },
+    "action": "review",
+    "reason": "Confirmation withdrawn. Verify new date.",
+    "human": true
+  },
+  {
+    "id": 4,
+    "key": "1",
+    "text": "Come sometime after lunch, maybe",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Confirmation noted.",
+      "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+      "Come sometime after lunch, maybe",
+      "Human queue • Clarify preferred time before booking."
+    ],
+    "details": {
+      "problem": null,
+      "landmark": null,
+      "slot": null,
+      "flag": "unclear"
+    },
+    "action": "review",
+    "reason": "Clarify preferred time before booking.",
+    "human": true
+  },
+  {
+    "id": 5,
+    "key": "3",
+    "text": "AC leaking near Lake Park at 09:00",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "3",
+      "Let’s check another slot.",
+      "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+      "AC leaking near Lake Park at 09:00",
+      "Human queue • Slot full. Offer alternatives through a human."
+    ],
+    "details": {
+      "problem": "AC leaking",
+      "landmark": "Lake Park",
+      "slot": "09:00",
+      "flag": "normal"
+    },
+    "action": "review",
+    "reason": "Slot full. Offer alternatives through a human.",
+    "human": true
+  },
+  {
+    "id": 6,
+    "key": "1",
+    "text": "Burning smell from the appliance",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Confirmation noted.",
+      "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+      "Burning smell from the appliance",
+      "Human queue • Urgent hazard. Escalate immediately."
+    ],
+    "details": {
+      "problem": null,
+      "landmark": null,
+      "slot": null,
+      "flag": "urgent"
+    },
+    "action": "review",
+    "reason": "Urgent hazard. Escalate immediately.",
+    "human": true
+  },
+  {
+    "id": 7,
+    "key": "1",
+    "text": "How much will the repair cost?",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Confirmation noted.",
+      "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+      "How much will the repair cost?",
+      "I don’t have that answer. A human will follow up.",
+      "Human queue • Unknown FAQ. Human quote required."
+    ],
+    "details": {
+      "problem": null,
+      "landmark": null,
+      "slot": null,
+      "flag": "question"
+    },
+    "action": "review",
+    "reason": "Unknown FAQ. Human quote required.",
+    "human": true,
+    "source": "missing"
+  },
+  {
+    "id": 8,
+    "key": "1",
+    "text": "Do not call me again",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Confirmation noted.",
+      "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+      "Do not call me again"
+    ],
+    "details": {
+      "problem": null,
+      "landmark": null,
+      "slot": null,
+      "flag": "stop"
+    },
+    "action": "suppress",
+    "reason": "Opt-out recorded. Block further calls.",
+    "human": false
+  },
+  {
+    "id": 9,
+    "key": "1",
+    "text": "फ्रिज ठंडा नहीं करता, पास मंदिर, समय 09:00",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Confirmation noted.",
+      "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+      "फ्रिज ठंडा नहीं करता, पास मंदिर, समय 09:00"
+    ],
+    "details": {
+      "problem": "फ्रिज ठंडा नहीं करता",
+      "landmark": "मंदिर",
+      "slot": "09:00",
+      "flag": "normal"
+    },
+    "action": "book",
+    "reason": "Confirmed. Asha 09:00 available.",
+    "human": false
+  },
+  {
+    "id": 10,
+    "key": "3",
+    "text": "Washer leaking near City Mall at 14:00",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "3",
+      "Let’s check another slot.",
+      "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+      "Washer leaking near City Mall at 14:00"
+    ],
+    "details": {
+      "problem": "Washer leaking",
+      "landmark": "City Mall",
+      "slot": "14:00",
+      "flag": "normal"
+    },
+    "action": "book",
+    "reason": "Rescheduled. Asha 14:00 available.",
+    "human": false
+  },
+  {
+    "id": 11,
+    "key": "2",
+    "text": "",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "2",
+      "Visit cancelled."
+    ],
+    "action": "cancel",
+    "reason": "Visit cancelled.",
+    "human": false
+  },
+  {
+    "id": 12,
+    "key": "1",
+    "text": "Oven noisy near Hill Gate at 09:00",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Confirmation noted.",
+      "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+      "Oven noisy near Hill Gate at 09:00"
+    ],
+    "details": {
+      "problem": "Oven noisy",
+      "landmark": "Hill Gate",
+      "slot": "09:00",
+      "flag": "normal"
+    },
+    "action": "book",
+    "reason": "Confirmed. Dev 09:00 available.",
+    "human": false
+  },
+  {
+    "id": 13,
+    "key": "1",
+    "text": "Fan noisy near North Gate at 09:00",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Confirmation noted.",
+      "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+      "Fan noisy near North Gate at 09:00"
+    ],
+    "details": {
+      "problem": "Fan noisy",
+      "landmark": "North Gate",
+      "slot": "09:00",
+      "flag": "normal"
+    },
+    "action": "book",
+    "reason": "Confirmed. Ira 09:00 available.",
+    "human": false
+  },
+  {
+    "id": 14,
+    "key": "1",
+    "text": "AC noisy near East Gate at 11:00",
+    "log": [
+      "Press 1 to confirm tomorrow’s visit, 2 to cancel, 3 to reschedule.",
+      "1",
+      "Confirmation noted.",
+      "What is the appliance problem, nearest landmark and preferred slot? / समस्या, पास की निशानी और समय बताएं।",
+      "AC noisy near East Gate at 11:00"
+    ],
+    "details": {
+      "problem": "AC noisy",
+      "landmark": "East Gate",
+      "slot": "11:00",
+      "flag": "normal"
+    },
+    "action": "book",
+    "reason": "Waitlist accepted. Asha 11:00 available.",
+    "human": false
+  }
+]

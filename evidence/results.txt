@@ -1,0 +1,17 @@
+Simulation • memory schedule + mongomock
+1 invalid Invalid key. Please choose 1, 2 or 3.
+2 retry No answer.
+3 review Confirmation withdrawn. Verify new date.
+4 review Clarify preferred time before booking.
+5 review Slot full. Offer alternatives through a human.
+6 review Urgent hazard. Escalate immediately.
+7 review Unknown FAQ. Human quote required.
+8 suppress Opt-out recorded. Block further calls.
+9 book Confirmed. Asha 09:00 available.
+10 book Rescheduled. Asha 14:00 available.
+11 cancel Visit cancelled.
+12 book Confirmed. Dev 09:00 available.
+13 book Confirmed. Ira 09:00 available.
+14 book Waitlist accepted. Asha 11:00 available.
+Human queue [3, 4, 5, 6, 7]
+Schedule {'Asha 09:00': 9, 'Dev 09:00': 12, 'Ira 09:00': 13, 'Asha 14:00': 10, 'Asha 11:00': 14}
