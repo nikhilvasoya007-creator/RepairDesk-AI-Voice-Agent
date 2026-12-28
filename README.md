@@ -1,10 +1,51 @@
 # RepairDesk
 
-A text simulation for tomorrow’s appliance repair dispatch. Ten existing appointments, three technicians, four waiting customers. All data is synthetic. No phone calls are placed.
+**[Nikhil Vasoya](https://github.com/nikhilvasoya007-creator)** · AI/ML internship project for Shramii
 
-[Successful booking](https://smith.langchain.com/public/fd8b1b18-97ee-4901-8849-5cdf96e773d6/r) · [Injected timeout](https://smith.langchain.com/public/bf0895aa-d497-4ba6-925a-3b45f3174963/r) · [Flow](Flow.pdf) · [One-page integration design](Integration.pdf) · [Database verification](evidence/database.json) · [Test report](evidence/tests.txt)
+RepairDesk helps a repair team decide which visits are ready for dispatch tomorrow. It checks customer replies in English and Hindi, assigns available technicians and sends uncertain or urgent cases to a human. This text simulation uses synthetic customers and makes no phone calls.
 
-The separate **RepairDesk-Demo.mp4** is a three-minute walkthrough of the dashboard and saved results with synthetic narration.
+[Successful booking](https://smith.langchain.com/public/fd8b1b18-97ee-4901-8849-5cdf96e773d6/r) · [Injected timeout](https://smith.langchain.com/public/bf0895aa-d497-4ba6-925a-3b45f3174963/r) · [Agent flow](Flow.pdf) · [Integration design](Integration.pdf) · [32 passing tests](evidence/tests.txt)
+
+## Dashboard walkthrough
+
+The demo starts with **10 appointments, 3 technicians and 4 waiting customers**. Five visits are ready for dispatch and five cases need human review.
+
+![RepairDesk overview showing appointment counts, technician availability and the waiting list](docs/screenshots/overview.png)
+
+### From a Hindi reply to a booking
+
+The customer reports a broken fridge near a temple and requests 2 pm. The agent extracts the problem and landmark, converts the time to **14:00**, then checks technician availability.
+
+![Hindi customer reply alongside the extracted JSON and booking decision](docs/screenshots/hindi-call.png)
+
+### Filling a cancelled appointment
+
+Customer 11 cancels. After the first three waiting customers fail to confirm, customer 14 accepts Asha’s **11:00** appointment. The two boards show the original reservations and final assignments.
+
+![Original and final technician schedules with the cancellation and replacement explained](docs/screenshots/schedule.png)
+
+### Reviewing urgent cases
+
+A burning smell goes to the top of the review queue. The operator can read the original reply, the reason for escalation and the conversation log.
+
+![Human review queue with the urgent appliance report and its transcript](docs/screenshots/review.png)
+
+## Technology stack
+
+| Technology | Role in RepairDesk |
+|---|---|
+| Python 3.12 and LangGraph | Route each call through confirmation, detail collection, scheduling and human handoff |
+| LangChain and Pydantic | Build prompts and validate structured English and Hindi responses |
+| Retrieval-augmented generation (RAG) | Match bilingual phrases against [10 FAQ and pricing entries](faq.json) and escalate unsupported questions |
+| PostgreSQL | Store visits and responses, enforce unique technician slots and query tomorrow’s schedule |
+| MongoDB | Store transcripts, extracted fields and decision logs for review |
+| LangSmith | Trace a successful booking and an injected dispatch timeout |
+| HTML, CSS, JavaScript and Python’s HTTP server | Run the interactive dashboard locally |
+| Docker Compose and unittest | Define the database services and run regression checks |
+
+The screenshots show offline mode with deterministic extraction and a simulated LangChain chat model. The optional OpenAI integration has not been tested live. [Saved database checks](evidence/database.json) cover real PostgreSQL and MongoDB servers.
+
+**Contributor** · [Nikhil Vasoya (@nikhilvasoya007-creator)](https://github.com/nikhilvasoya007-creator) — project development, testing and documentation.
 
 ## Run locally
 
